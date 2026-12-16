@@ -1,0 +1,368 @@
+
+/* ============================================================
+   ROYAL MOTORS
+   GLOBAL DESIGN SYSTEM
+   PREMIUM AUTOMOTIVE WEBSITE
+   ============================================================ */
+
+/* GOOGLE FONTS */
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+/* ============================================================
+   01. ROOT VARIABLES
+   ============================================================ */
+
+:root {
+  font-family: "DM Sans", sans-serif;
+
+  color-scheme: dark;
+
+  --primary: #ffffff;
+  --secondary: #a0a0a0;
+  --accent: #2589ff;
+  --accent-light: #65b5ff;
+
+  --background: #05070b;
+  --surface: #0b1018;
+  --surface-light: #111a27;
+
+  --border: rgba(255, 255, 255, 0.1);
+  --blue-glow: rgba(37, 137, 255, 0.35);
+
+  --font-heading: "Barlow Condensed", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-modern: "Space Grotesk", sans-serif;
+
+  --transition: 0.35s ease;
+  --transition-slow: 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================================
+   02. RESET
+   ============================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+  background: var(--background);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+
+  background: var(--background);
+  color: var(--primary);
+
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================
+   03. ROOT ELEMENTS
+   ============================================================ */
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+main {
+  width: 100%;
+  position: relative;
+}
+
+section {
+  position: relative;
+  width: 100%;
+}
+
+/* ============================================================
+   04. TYPOGRAPHY
+   ============================================================ */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+p {
+  color: var(--secondary);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+/* ============================================================
+   05. IMAGES AND MEDIA
+   ============================================================ */
+
+img,
+video,
+picture {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+svg {
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   06. TEXT SELECTION
+   ============================================================ */
+
+::selection {
+  color: #ffffff;
+  background: rgba(37, 137, 255, 0.65);
+}
+
+::-moz-selection {
+  color: #ffffff;
+  background: rgba(37, 137, 255, 0.65);
+}
+
+/* ============================================================
+   07. PREMIUM SCROLLBAR
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #05070b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    #2589ff,
+    #104b91
+  );
+
+  border-radius: 20px;
+  border: 2px solid #05070b;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #65b5ff;
+}
+
+/* Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #2589ff #05070b;
+}
+
+/* ============================================================
+   08. BUTTON DEFAULTS
+   ============================================================ */
+
+button {
+  border: none;
+  outline: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ============================================================
+   09. INPUT DEFAULTS
+   ============================================================ */
+
+input,
+textarea,
+select {
+  outline: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #777f8b;
+  opacity: 1;
+}
+
+/* ============================================================
+   10. ACCESSIBILITY
+   ============================================================ */
+
+:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
+   11. PREMIUM UTILITY CLASSES
+   ============================================================ */
+
+.text-gradient {
+  background: linear-gradient(
+    100deg,
+    #ffffff 0%,
+    #65b5ff 50%,
+    #2589ff 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.blue-glow {
+  text-shadow:
+    0 0 10px rgba(37, 137, 255, 0.4),
+    0 0 30px rgba(37, 137, 255, 0.2);
+}
+
+.glass-effect {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ============================================================
+   12. PAGE LOADING UTILITIES
+   ============================================================ */
+
+.loading-spinner {
+  width: 42px;
+  height: 42px;
+
+  border: 3px solid rgba(255, 255, 255, 0.12);
+  border-top-color: var(--accent);
+
+  border-radius: 50%;
+  animation: royalSpin 0.8s linear infinite;
+}
+
+@keyframes royalSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================================
+   13. GLOBAL ANIMATIONS
+   ============================================================ */
+
+@keyframes royalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes royalPulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes royalFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.fade-in {
+  animation: royalFadeIn 0.8s ease both;
+}
+
+.float-animation {
+  animation: royalFloat 5s ease-in-out infinite;
+}
+
+/* ============================================================
+   14. RESPONSIVE GLOBAL SETTINGS
+   ============================================================ */
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 75px;
+  }
+
+  body {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    min-width: 320px;
+  }
+}
+
+/* ============================================================
+   ROYAL MOTORS — END
+   ============================================================ */
